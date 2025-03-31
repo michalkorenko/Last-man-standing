@@ -1,9 +1,11 @@
-# BI-OPJ Semestralka
-
-
-
+# BI-OPJ Semestralka aka LAST MAN STADNING
  Moja Semestralka z BI-OPJ, LS 2024/25
+ 
+ Vitajte pri mojej akčnej arkádovke - Last Man Standing. Ako názov napovedá cieľom je ostať posledným hráčom nažive za každú cenu.
+ Jedná sa o hru založenej na hoc pre niekoho možno primitívnom, ale zároveň veľmi pútavom koncepte. Cieľom je zostreliť všetkých protivníkov
+ a prebojovať sa cez všetky levely, ktoré budú postupne narastať v náročnosti. 
 
 
  **Priebežná predstava:** https://www.figma.com/design/oAkI3cgpiMfYPTJhLeTDng/Untitled?node-id=0-1&t=dlGijOdZIL2c2KRx-1
+
 Dolaďovanie celkového projektu čo sa týka tried, logiky, designu v priebehu nasledujúcich 2 týždňov
