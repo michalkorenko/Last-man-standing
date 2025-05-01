@@ -1,10 +1,10 @@
 package org.example.lastmanstadning;
 
 public class Platform {
-    private double x, y;     // pozicia platformy
-    private double width, height; // rozmery platformy
+    private double x, y;
+    private double width, height;
 
-    // kontruktor
+    // konštruktor platformy
     public Platform(double x, double y, double width, double height) {
         this.x = x;
         this.y = y;
