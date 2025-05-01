@@ -10,8 +10,8 @@ import javafx.scene.image.Image;
 public class Map {
     private final List<Platform> platforms;
     private final Image backgroundImage;
-    private double width = 800;
-    private double height = 600;
+    private double width = 1920;
+    private double height = 1080;
 
     // konstruktory Mapy
     public Map() {
@@ -22,10 +22,16 @@ public class Map {
     // nacitanie platformy do mapy
     public void loadMap() {
         platforms.add(new Platform(50, 300, 200, 20));
-        platforms.add(new Platform(200, 150, 150, 20));
+        platforms.add(new Platform(100, 200, 200, 20));
+        platforms.add(new Platform(150, 300, 200, 20));
+        platforms.add(new Platform(200, 200, 200, 20));
+        platforms.add(new Platform(250, 600, 200, 20));
+        platforms.add(new Platform(200, 500, 200, 20));
+        platforms.add(new Platform(100, 300, 200, 20));
+        platforms.add(new Platform(200, 400, 200, 20));
     }
 
-    // vykreslenie mapy
+    // vykreslenie mapy + nejaké efekty
     public void drawMap(GraphicsContext gc) {
         gc.drawImage(backgroundImage, 0, 0, width, height);
         for (Platform platform : platforms) {
@@ -33,8 +39,6 @@ public class Map {
             ds.setOffsetY(5.0);
             ds.setOffsetX(5.0);
             ds.setColor(Color.GRAY);
-            Reflection reflection = new Reflection();
-            ds.setInput(reflection);
             gc.setEffect(ds);
             gc.setFill(Color.GREEN);
             gc.fillRect(platform.getX(), platform.getY(), platform.getWidth(), platform.getHeight());  // Vykreslenie platformy
@@ -45,6 +49,10 @@ public class Map {
     public void setWindowSize(double width, double height) {
         this.width = width;
         this.height = height;
+    }
+
+    public List<Platform> getPlatforms() {
+        return platforms;
     }
 }
 
