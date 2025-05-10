@@ -4,7 +4,7 @@ public class Platform {
     private double x, y;
     private double width, height;
 
-    // konštruktor platformy
+    // Konstruktor platformy
     public Platform(double x, double y, double width, double height) {
         this.x = x;
         this.y = y;
@@ -12,7 +12,7 @@ public class Platform {
         this.height = height;
     }
 
-    // gettery pre poziciu a rozmery
+    // Gettery pre poziciu a rozmery
     public double getX() {
         return x;
     }
