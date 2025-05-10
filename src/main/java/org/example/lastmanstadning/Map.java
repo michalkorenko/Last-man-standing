@@ -1,7 +1,6 @@
 package org.example.lastmanstadning;
+
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.effect.DropShadow;
-import javafx.scene.effect.Reflection;
 import javafx.scene.paint.Color;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,43 +12,43 @@ public class Map {
     private double width = 1920;
     private double height = 1080;
 
-    // konstruktory Mapy
+    // Konstruktor Mapy
     public Map() {
         this.platforms = new ArrayList<>();
         this.backgroundImage = new Image(getClass().getResourceAsStream("/vectory-bg-test-2.jpg"));
     }
 
-    // nacitanie platformy do mapy
+    // Nacitanie platform do mapy
     public void loadMap() {
-        platforms.add(new Platform(50, 300, 200, 20));
-        platforms.add(new Platform(100, 200, 200, 20));
-        platforms.add(new Platform(150, 300, 200, 20));
-        platforms.add(new Platform(200, 200, 200, 20));
-        platforms.add(new Platform(250, 600, 200, 20));
-        platforms.add(new Platform(200, 500, 200, 20));
-        platforms.add(new Platform(100, 300, 200, 20));
-        platforms.add(new Platform(200, 400, 200, 20));
+        platforms.add(new Platform(150, 150, 100, 20));
+        platforms.add(new Platform(100, 350, 200, 20));
+        platforms.add(new Platform(150, 550, 100, 20));
+        platforms.add(new Platform(100, 750, 200, 20));
+        platforms.add(new Platform(550, 250, 300, 20));
+        platforms.add(new Platform(550, 450, 300, 20));
+        platforms.add(new Platform(550, 650, 300, 20));
+        platforms.add(new Platform(1050, 150, 100, 20));
+        platforms.add(new Platform(1000, 350, 200, 20));
+        platforms.add(new Platform(1050, 550, 100, 20));
+        platforms.add(new Platform(1000, 750, 200, 20));
+
     }
 
-    // vykreslenie mapy + nejaké efekty
+    // Vykreslenie mapy
     public void drawMap(GraphicsContext gc) {
         gc.drawImage(backgroundImage, 0, 0, width, height);
         for (Platform platform : platforms) {
-            DropShadow ds = new DropShadow();
-            ds.setOffsetY(5.0);
-            ds.setOffsetX(5.0);
-            ds.setColor(Color.GRAY);
-            gc.setEffect(ds);
-            gc.setFill(Color.GREEN);
+            gc.setFill(Color.BLACK);
             gc.fillRect(platform.getX(), platform.getY(), platform.getWidth(), platform.getHeight());  // Vykreslenie platformy
         }
     }
 
-    //metoda a jej konstruktory na nastavenie vysky ktore sa ppouzije pri lambda vyrazoch
+    //Nastavovanie vysky
     public void setWindowSize(double width, double height) {
         this.width = width;
         this.height = height;
     }
+
 
     public List<Platform> getPlatforms() {
         return platforms;

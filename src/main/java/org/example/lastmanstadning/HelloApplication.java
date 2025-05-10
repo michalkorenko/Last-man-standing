@@ -8,6 +8,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
+
 import java.util.HashSet;
 import java.util.Set;
 
@@ -15,22 +16,22 @@ import java.util.Set;
 public class HelloApplication extends Application {
 
     private Player player;
+    private Player opponent;
     private final Set<KeyCode> pressedKeys = new HashSet<>();
+    private boolean upPressedLastFrame = false;
+
+
     @Override
     public void start(Stage primaryStage) {
 
-
-        // TVORBA PLATNA
+        // Tvorba platna
         Canvas canvas = new Canvas();
         GraphicsContext gc = canvas.getGraphicsContext2D();
 
-
-        // Vytvorenie mapy
         Map map = new Map();
         player = new Player();
-        map.loadMap();  // Načítanie platformy do mapy
-
-        // Vykreslenie mapy (platformy)
+        opponent = new Player();
+        map.loadMap();
         map.drawMap(gc);
 
         // Nastavenie okna
@@ -39,20 +40,36 @@ public class HelloApplication extends Application {
         Scene scene = new Scene(root);
         canvas.widthProperty().bind(scene.widthProperty());
         canvas.heightProperty().bind(scene.heightProperty());
+        player.setScreenSize(canvas.getWidth(), canvas.getHeight());
 
-        // všetko čo sa týka animácií -> pohyb, skok, etc.
+        // Animacie -> pohyb, skok, strelba, pad pod platformu etc.
         new AnimationTimer() {
             @Override
             public void handle(long now) {
+
                 if (pressedKeys.contains(KeyCode.LEFT)) {
                     player.moveLeft();
                 }
                 if (pressedKeys.contains(KeyCode.RIGHT)) {
                     player.moveRight();
                 }
-                if (pressedKeys.contains(KeyCode.UP)) {
+
+                boolean currentlyPressed = pressedKeys.contains(KeyCode.UP);
+                if (currentlyPressed && !upPressedLastFrame) {
                     player.jump();
                 }
+
+                if (pressedKeys.contains(KeyCode.Z)) {
+                    player.shoot();
+                }
+
+                if (pressedKeys.contains(KeyCode.DOWN)) {
+                    player.drop();
+                } else {
+                    player.stopDrop();
+                }
+                upPressedLastFrame = currentlyPressed;
+
                 gc.clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
                 map.drawMap(gc);
                 player.update(map.getPlatforms());
@@ -60,7 +77,7 @@ public class HelloApplication extends Application {
             }
         }.start();
 
-        //Detekovanie stlačených klávesov
+        //Detekcia klavesov
         scene.setOnKeyPressed(event -> pressedKeys.add(event.getCode()));
         scene.setOnKeyReleased(event -> pressedKeys.remove(event.getCode()));
 
