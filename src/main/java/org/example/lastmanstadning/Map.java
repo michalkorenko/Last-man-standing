@@ -1,7 +1,6 @@
 package org.example.lastmanstadning;
 
 import javafx.scene.canvas.GraphicsContext;
-import javafx.scene.paint.Color;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.scene.image.Image;
@@ -12,7 +11,6 @@ public class Map {
     private double width = 1920;
     private double height = 1080;
 
-    // Konstruktor Mapy
     public Map() {
         this.platforms = new ArrayList<>();
         this.backgroundImage = new Image(getClass().getResourceAsStream("/vectory-bg-test-2.jpg"));
@@ -20,17 +18,26 @@ public class Map {
 
     // Nacitanie platform do mapy
     public void loadMap() {
-        platforms.add(new Platform(150, 150, 100, 20));
+        platforms.add(new Platform(100, 250, 200, 20));
+        platforms.add(new Platform(300, 250, 200, 20));
+        platforms.add(new Platform(500, 250, 200, 20));
+        platforms.add(new Platform(700, 250, 200, 20));
+        platforms.add(new Platform(900, 250, 200, 20));
         platforms.add(new Platform(100, 350, 200, 20));
-        platforms.add(new Platform(150, 550, 100, 20));
-        platforms.add(new Platform(100, 750, 200, 20));
-        platforms.add(new Platform(550, 250, 300, 20));
-        platforms.add(new Platform(550, 450, 300, 20));
-        platforms.add(new Platform(550, 650, 300, 20));
-        platforms.add(new Platform(1050, 150, 100, 20));
-        platforms.add(new Platform(1000, 350, 200, 20));
-        platforms.add(new Platform(1050, 550, 100, 20));
-        platforms.add(new Platform(1000, 750, 200, 20));
+        platforms.add(new Platform(300, 350, 200, 20));
+        platforms.add(new Platform(500, 350, 200, 20));
+        platforms.add(new Platform(700, 350, 200, 20));
+        platforms.add(new Platform(900, 350, 200, 20));
+        platforms.add(new Platform(100, 450, 200, 20));
+        platforms.add(new Platform(300, 450, 200, 20));
+        platforms.add(new Platform(500, 450, 200, 20));
+        platforms.add(new Platform(700, 450, 200, 20));
+        platforms.add(new Platform(900, 450, 200, 20));
+        platforms.add(new Platform(100, 550, 200, 20));
+        platforms.add(new Platform(300, 550, 200, 20));
+        platforms.add(new Platform(500, 550, 200, 20));
+        platforms.add(new Platform(700, 550, 200, 20));
+        platforms.add(new Platform(900, 550, 200, 20));
 
     }
 
@@ -38,17 +45,9 @@ public class Map {
     public void drawMap(GraphicsContext gc) {
         gc.drawImage(backgroundImage, 0, 0, width, height);
         for (Platform platform : platforms) {
-            gc.setFill(Color.BLACK);
-            gc.fillRect(platform.getX(), platform.getY(), platform.getWidth(), platform.getHeight());  // Vykreslenie platformy
+            gc.drawImage(platform.getPlatformImage(), platform.getX(), platform.getY(), platform.getWidth(), platform.getHeight());
         }
     }
-
-    //Nastavovanie vysky
-    public void setWindowSize(double width, double height) {
-        this.width = width;
-        this.height = height;
-    }
-
 
     public List<Platform> getPlatforms() {
         return platforms;

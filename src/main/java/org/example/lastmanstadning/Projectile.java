@@ -1,50 +1,58 @@
 package org.example.lastmanstadning;
 
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.effect.Glow;
 import javafx.scene.paint.Color;
 
-//Trieda pre náboj zbrane
 public class Projectile {
-    private double x;
-    private double y;
-    private double velocityX;
-    private final double speed = 10.0;
+    public double x;
+    public double y;
+    private final double projectileVelocityX;
     private final double size = 8.0;
-    private final double knockbackEffect = 8.0;
-    private boolean active = true;
+    private final double knockbackEffect = 6.0;
+    private final Color projectileColor;
+    public Player shooter;
 
-    public Projectile(double startX, double startY, boolean facingRight) {
+    public Projectile(double startX, double startY, boolean facingRight, Player shooter) {
         this.x = startX;
         this.y = startY;
-        this.velocityX = facingRight ? speed : -speed;
+        double speed = 10.0;
+        this.projectileVelocityX = facingRight ? speed : -speed;
+        this.shooter = shooter;
+
+        double r = Math.random();
+        double g = Math.random();
+        double b = Math.random();
+        this.projectileColor = new Color(r, g, b, 1.0);
     }
 
     public void update() {
-        x += velocityX;
+        x += projectileVelocityX;
     }
 
     public void draw(GraphicsContext gc) {
-        gc.setFill(Color.BLACK);
+        gc.save();
+
+        Glow glow = new Glow();
+        glow.setLevel(0.5);
+        gc.setEffect(glow);
+
+        gc.setFill(projectileColor);
         gc.fillOval(x, y, size, size);
+
+        gc.setFill(Color.BLACK);
+        gc.fillOval(x + size/4, y + size/4, size/2, size/2);
+
+        gc.setEffect(null);
+        gc.restore();
     }
 
-    public double getX() {
-        return x;
+    public double getProjectileVelocityX() {
+        return projectileVelocityX;
     }
-    public double getY() {
-        return y;
-    }
-    public double getSize() {
-        return size;
-    }
+
     public double getKnockbackEffect() {
         return knockbackEffect;
-    }
-    public boolean isActive() {
-        return active;
-    }
-    public void setActive(boolean active) {
-        this.active = active;
     }
 
     public boolean isCollidingWithPlayer(Player player) {
