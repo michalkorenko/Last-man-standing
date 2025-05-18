@@ -1,8 +1,11 @@
 package org.example.lastmanstadning;
 
+import javafx.scene.image.Image;
+
 public class Platform {
     private double x, y;
     private double width, height;
+    private final Image platformImage;
 
     // Konstruktor platformy
     public Platform(double x, double y, double width, double height) {
@@ -10,15 +13,19 @@ public class Platform {
         this.y = y;
         this.width = width;
         this.height = height;
+        this.platformImage = new Image(getClass().getResourceAsStream("/grassplatform.png"));
     }
 
-    // Gettery pre poziciu a rozmery
     public double getX() {
         return x;
     }
 
     public double getY() {
         return y;
+    }
+
+    public Image getPlatformImage() {
+        return platformImage;
     }
 
     public double getWidth() {

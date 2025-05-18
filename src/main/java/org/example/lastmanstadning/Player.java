@@ -1,6 +1,8 @@
 package org.example.lastmanstadning;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
+
+import java.util.Iterator;
 import java.util.List;
 import javafx.scene.paint.Color;
 import java.util.ArrayList;
@@ -8,25 +10,26 @@ import java.util.ArrayList;
 public class Player {
 
     private boolean dropping = false;
-    private final Image spriteSheet;
-    private double x;
-    private double y;
+    protected Image spriteSheet;
+    public double x;
+    public double y;
     private boolean facingRight = true;
-    private double velocityY = 0;
-    private double velocityX = 0;
+    protected double velocityY = 0;
     private boolean isJumping = false;
     private boolean canDoubleJump = false;
-    private int jumpCount = 0;
+    public int jumpCount = 0;
     double width = 75;
     double height = 60;
     private double previousY;
     boolean onPlatform = false;
     final double gravity = 0.2;
     private long lastShotTime = 0;
-    private final long shootCooldown = 500;
     private List<Projectile> projectiles = new ArrayList<>();
     private double screenWidth;
-    private double screenHeight;
+    protected double screenHeight;
+    protected double velocityX = 0;
+    private boolean isAI = false;
+    public int lives = 11;
 
     public Player() {
         this.spriteSheet = new Image(getClass().getResourceAsStream("/lms.png"));
@@ -35,8 +38,13 @@ public class Player {
         previousY = y;
     }
 
-    //Vykreslovanie postavicky
+    public Player(boolean isAI) {
+        this();
+        this.isAI = isAI;
+    }
+
     public void draw(GraphicsContext gc) {
+
         if (spriteSheet != null) {
             if (facingRight) {
                 gc.drawImage(spriteSheet, x, y, width, height);
@@ -47,10 +55,11 @@ public class Player {
                 gc.restore();
             }
         } else {
-            gc.setFill(Color.BLUE);
+            gc.setFill(isAI ? Color.RED : Color.BLUE);
             gc.fillRect(x, y, width, height);
         }
 
+        // Kreslenie projektilov
         for (Projectile p : projectiles) {
             p.draw(gc);
         }
@@ -64,6 +73,13 @@ public class Player {
         y += velocityY;
         x += velocityX;
 
+
+        if (y > screenHeight) {
+            resetPosition();
+            lives -= 1;
+        }
+
+        onPlatform = false;
         for (Platform p : platforms) {
             if (collisionWithPlatform(p, previousY)) {
                 y = p.getY() - height;
@@ -95,14 +111,53 @@ public class Player {
             velocityX = Math.min(0, velocityX + 0.25);
         }
 
-
-        for (Projectile p : projectiles) {
+        Iterator<Projectile> it = projectiles.iterator();
+        while (it.hasNext()) {
+            Projectile p = it.next();
             p.update();
+
+            if (p.isOutOfBounds(screenWidth, screenHeight)) {
+                it.remove();
+            }
+        }
+    }
+
+    //Kontrola kolizie s projektilom
+    public void checkProjectileCollisions(List<Player> players) {
+        Iterator<Projectile> it = projectiles.iterator();
+        while (it.hasNext()) {
+            Projectile p = it.next();
+            for (Player otherPlayer : players) {
+                if (otherPlayer == this){
+                    continue;
+                }
+                //Knockback a odstranovanie projektilov, ktore zasiahli protihraca
+                if (p.isCollidingWithPlayer(otherPlayer)) {
+                    boolean knockRight = p.getProjectileVelocityX() > 0;
+                    otherPlayer.applyKnockback(p.getKnockbackEffect(), knockRight);
+                    it.remove();
+                    break;
+                }
+            }
+        }
+    }
+
+    public void applyKnockback(double force, boolean knockRight) {
+        if (!knockRight) {
+            velocityX -= force * 1.5;
+        } else {
+            velocityX += force * 1.5;
         }
     }
 
 
-    // Detekcia dotyku s platformou (len zhora)
+    public void resetPosition() {
+        x = 100 + (Math.random() * (screenWidth - 200));
+        y = 0;
+        velocityX = 0;
+        velocityY = 0;
+    }
+
     public boolean collisionWithPlatform(Platform p, double previousY) {
         if (dropping){
             return false;
@@ -120,12 +175,12 @@ public class Player {
     }
 
     public void moveLeft() {
-        velocityX = -5;
+        velocityX = -2.5;
         facingRight = false;
     }
 
     public void moveRight() {
-        velocityX = 5;
+        velocityX = 2.5;
         facingRight = true;
     }
     public void drop() {
@@ -136,7 +191,7 @@ public class Player {
         dropping = false;
     }
 
-    public void jump() {    //Skok z platformy
+    public void jump() {
         if (!isJumping) {
             velocityY = -7;
             isJumping = true;
@@ -144,27 +199,27 @@ public class Player {
             canDoubleJump = true;
         }
 
-        else if (canDoubleJump && jumpCount == 1) { // "Dvojskok vo vzduchu"
+        else if (canDoubleJump && jumpCount == 1) {
             velocityY = -5;
             jumpCount = 2;
             canDoubleJump = false;
         }
     }
 
-    //Strielanie
     public void shoot() {
         long currentTime = System.currentTimeMillis();
+        long shootCooldown = 250;
         if (currentTime - lastShotTime >= shootCooldown) {
             double bulletX = facingRight ? x + width - 10 : x + 10;
             double bulletY = y + height / 2;
-            Projectile bullet = new Projectile(bulletX, bulletY, facingRight);
+            Projectile bullet = new Projectile(bulletX, bulletY, facingRight, this);
             projectiles.add(bullet);
             lastShotTime = currentTime;
         }
     }
 
-    public List<Projectile> getProjectiles() {
-        return projectiles;
+    public boolean isDead() {
+        return y > screenHeight;
     }
 
     public double getX() {
@@ -183,12 +238,12 @@ public class Player {
         return height;
     }
 
-    public boolean isFacingRight() {
-        return facingRight;
+    public int getLives() {
+        return lives;
     }
 
-    public boolean canDoubleJump() {
-        return canDoubleJump;
+    public boolean isJumping() {
+        return isJumping;
     }
 }
 
