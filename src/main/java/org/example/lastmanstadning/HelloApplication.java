@@ -360,16 +360,26 @@ public class HelloApplication extends Application {
         map = new Map();
         map.loadMap();
 
-        player = new Player();
         allPlayers.clear();
         aiEnemies.clear();
+
+        double screenWidth = primaryStage.getWidth();
+        double screenHeight = primaryStage.getHeight();
+
+        double playerStartX = 500;
+        double playerStartY = 0;
+
+        player = new Player(playerStartX, playerStartY);
+        player.setScreenSize(screenWidth, screenHeight);
         allPlayers.add(player);
 
         //Vykreslenie hracov
         for (int i = 0; i < numEnemies; i++) {
-            double startX = 500;
-            double startY = 50;
-            Enemy ai = new Enemy(startX, startY, player);
+            double enemyStartX = 500;
+            double enemyStartY = 0;
+
+            Enemy ai = new Enemy(enemyStartX, enemyStartY, player);
+            ai.setScreenSize(screenWidth, screenHeight);
             aiEnemies.add(ai);
             allPlayers.add(ai);
         }

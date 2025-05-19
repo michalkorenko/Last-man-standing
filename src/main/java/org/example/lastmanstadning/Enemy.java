@@ -10,7 +10,6 @@ public class Enemy extends Player {
     private final Random random = new Random();
     private long lastDecisionTime = 0;
     private long decisionInterval = 1000;
-    public int aiLives = 11;
     private Player target;
     private final Image enemyImage = new Image(getClass().getResourceAsStream("/enemy.png"));
     private boolean knockbackActive = false;
