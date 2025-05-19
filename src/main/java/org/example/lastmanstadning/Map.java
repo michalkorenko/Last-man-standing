@@ -23,21 +23,31 @@ public class Map {
         platforms.add(new Platform(500, 250, 200, 20));
         platforms.add(new Platform(700, 250, 200, 20));
         platforms.add(new Platform(900, 250, 200, 20));
+        platforms.add(new Platform(1100, 250, 200, 20));
         platforms.add(new Platform(100, 350, 200, 20));
         platforms.add(new Platform(300, 350, 200, 20));
         platforms.add(new Platform(500, 350, 200, 20));
         platforms.add(new Platform(700, 350, 200, 20));
         platforms.add(new Platform(900, 350, 200, 20));
+        platforms.add(new Platform(1100, 350, 200, 20));
         platforms.add(new Platform(100, 450, 200, 20));
         platforms.add(new Platform(300, 450, 200, 20));
         platforms.add(new Platform(500, 450, 200, 20));
         platforms.add(new Platform(700, 450, 200, 20));
         platforms.add(new Platform(900, 450, 200, 20));
+        platforms.add(new Platform(1100, 450, 200, 20));
         platforms.add(new Platform(100, 550, 200, 20));
         platforms.add(new Platform(300, 550, 200, 20));
         platforms.add(new Platform(500, 550, 200, 20));
         platforms.add(new Platform(700, 550, 200, 20));
         platforms.add(new Platform(900, 550, 200, 20));
+        platforms.add(new Platform(1100, 550, 200, 20));
+        platforms.add(new Platform(100, 650, 200, 20));
+        platforms.add(new Platform(300, 650, 200, 20));
+        platforms.add(new Platform(500, 650, 200, 20));
+        platforms.add(new Platform(700, 650, 200, 20));
+        platforms.add(new Platform(900, 650, 200, 20));
+        platforms.add(new Platform(1100, 650, 200, 20));
 
     }
 
