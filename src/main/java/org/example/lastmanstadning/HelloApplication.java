@@ -135,13 +135,9 @@ public class HelloApplication extends Application {
         contentBox.setMaxWidth(600);
         contentBox.setPadding(new Insets(50));
 
-        // Font
-        try {
-            Font.loadFont(getClass().getResourceAsStream("/fonts/game.ttf"), 20);
-        } catch (Exception e) {
-        }
 
-        // Game title with shadow effect
+
+        // Menu
         Label titleLabel = new Label("LAST MAN STANDING");
         titleLabel.setFont(Font.font("Impact", FontWeight.BOLD, 60));
         titleLabel.setWrapText(true);
@@ -337,7 +333,6 @@ public class HelloApplication extends Application {
         menuButton.setOnAction(e -> {
             primaryStage.setScene(menuScene);
             primaryStage.setFullScreen(true);
-            audioManager.playMenuMusic();
         });
 
         contentBox.getChildren().addAll(gameOverLabel, menuButton);
@@ -372,8 +367,8 @@ public class HelloApplication extends Application {
 
         //Vykreslenie hracov
         for (int i = 0; i < numEnemies; i++) {
-            double startX = 200;
-            double startY = 100;
+            double startX = 500;
+            double startY = 50;
             Enemy ai = new Enemy(startX, startY, player);
             aiEnemies.add(ai);
             allPlayers.add(ai);
