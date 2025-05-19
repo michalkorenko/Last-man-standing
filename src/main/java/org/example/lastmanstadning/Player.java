@@ -29,19 +29,30 @@ public class Player {
     protected double screenHeight;
     protected double velocityX = 0;
     private boolean isAI = false;
-    public int lives = 11;
+    public int lives = 10;
+
+    public Player(double startX, double startY) {
+        this.spriteSheet = new Image(getClass().getResourceAsStream("/lms.png"));
+        x = startX;
+        y = startY;
+        previousY = y;
+    }
 
     public Player() {
-        this.spriteSheet = new Image(getClass().getResourceAsStream("/lms.png"));
-        x = 100;
-        y = 0;
-        previousY = y;
+        this(500, 0);
     }
 
     public Player(boolean isAI) {
         this();
         this.isAI = isAI;
     }
+
+    public Player(double startX, double startY, boolean isAI){
+        this(startX, startY);
+        this.isAI = isAI;
+    }
+
+
 
     public void draw(GraphicsContext gc) {
 
