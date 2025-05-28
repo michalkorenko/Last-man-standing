@@ -3,8 +3,8 @@ package org.example.lastmanstadning;
 import javafx.scene.image.Image;
 
 public class Platform {
-    private double x, y;
-    private double width, height;
+    private final double x, y;
+    private final double width, height;
     private final Image platformImage;
 
     // Konstruktor platformy

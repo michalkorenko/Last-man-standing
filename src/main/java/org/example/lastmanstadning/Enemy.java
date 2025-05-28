@@ -9,13 +9,12 @@ import java.util.Random;
 public class Enemy extends Player {
     private final Random random = new Random();
     private long lastDecisionTime = 0;
-    private long decisionInterval = 1000;
-    private Player target;
-    private final Image enemyImage = new Image(getClass().getResourceAsStream("/enemy.png"));
+    private final long decisionInterval = 1000;
+    private final Player target;
     private boolean knockbackActive = false;
     private int knockbackDuration = 0;
     private long lastShootTime = 0;
-    private long shootCooldown = 250;
+    private final long shootCooldown = 250;
 
     public Enemy(double startX, double startY, Player target) {
         super(true);

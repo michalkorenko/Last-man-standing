@@ -37,12 +37,12 @@ import java.util.ArrayList;
 public class HelloApplication extends Application {
 
     private Player player;
-    private List<Enemy> aiEnemies = new ArrayList<>();
-    private List<Player> allPlayers = new ArrayList<>();
+    private final List<Enemy> aiEnemies = new ArrayList<>();
+    private final List<Player> allPlayers = new ArrayList<>();
     private final Set<KeyCode> pressedKeys = new HashSet<>();
     private boolean upPressedLastFrame = false;
     private boolean gameOver = false;
-    private int numEnemies = 1;
+    private final int numEnemies = 1;
     private Map map;
     private GraphicsContext gc;
     private Canvas canvas;
@@ -94,7 +94,7 @@ public class HelloApplication extends Application {
             public void handle(long now) {
 
                 time += 0.016;
-                bgGc.setFill(Color.rgb(10, 20, 40)); // Dark blue space background
+                bgGc.setFill(Color.rgb(10, 20, 40));
                 bgGc.fillRect(0, 0, backgroundCanvas.getWidth(), backgroundCanvas.getHeight());
 
                 //Efekt na pozadi
