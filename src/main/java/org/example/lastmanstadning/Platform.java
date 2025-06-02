@@ -13,7 +13,7 @@ public class Platform {
         this.y = y;
         this.width = width;
         this.height = height;
-        this.platformImage = new Image(getClass().getResourceAsStream("/grassplatform.png"));
+        this.platformImage = new Image(getClass().getResourceAsStream("/platform6.png"));
     }
 
     public double getX() {

@@ -52,6 +52,7 @@ public class HelloApplication extends Application {
     private Scene gameOverScene;
     private AnimationTimer gameLoop;
     private AudioManager audioManager;
+    private AnimationTimer backgroundAnimation;
 
 
     @Override
@@ -73,9 +74,9 @@ public class HelloApplication extends Application {
         Canvas backgroundCanvas = new Canvas(1920, 1080);
         GraphicsContext bgGc = backgroundCanvas.getGraphicsContext2D();
 
-        AnimationTimer backgroundAnimation = new AnimationTimer() {
+        backgroundAnimation = new AnimationTimer() {
             private double time = 0;
-            private final int numStars = 200;
+            private final int numStars = 100;
             private final double[] starX = new double[numStars];
             private final double[] starY = new double[numStars];
             private final double[] starSize = new double[numStars];
@@ -94,7 +95,7 @@ public class HelloApplication extends Application {
             public void handle(long now) {
 
                 time += 0.016;
-                bgGc.setFill(Color.rgb(10, 20, 40));
+                bgGc.setFill(Color.rgb(10, 18, 41));
                 bgGc.fillRect(0, 0, backgroundCanvas.getWidth(), backgroundCanvas.getHeight());
 
                 //Efekt na pozadi
@@ -128,6 +129,8 @@ public class HelloApplication extends Application {
                 }
             }
         };
+
+
         backgroundAnimation.start();
 
         VBox contentBox = new VBox(30);
@@ -193,19 +196,16 @@ public class HelloApplication extends Application {
         });
 
         startButton.setOnAction(e -> {
-            FadeTransition ft = new FadeTransition(Duration.millis(100), contentBox);
-            ft.setFromValue(1.0);
-            ft.setToValue(0.3);
-            ft.setCycleCount(2);
-            ft.setAutoReverse(true);
-            ft.setOnFinished(event -> {
-                initGame();
-                primaryStage.setScene(gameScene);
-                primaryStage.setFullScreen(true);
-                gameLoop.start();
-                audioManager.playGameMusic();
-            });
-            ft.play();
+            if (backgroundAnimation != null) {
+                backgroundAnimation.stop();
+                backgroundAnimation = null;
+            }
+
+            initGame();
+            primaryStage.setScene(gameScene);
+            primaryStage.setFullScreen(true);
+            gameLoop.start();
+            audioManager.playGameMusic();
         });
 
         // Tlacidlo "exit"
@@ -239,7 +239,7 @@ public class HelloApplication extends Application {
 
         contentBox.getChildren().addAll(
                 titleLabel,
-                new Region() {{ setMinHeight(20); }},  // spacer
+                new Region() {{ setMinHeight(20); }},
                 startButton,
                 exitButton
         );
@@ -273,7 +273,7 @@ public class HelloApplication extends Application {
     // Okno na konci hry
     private void createGameOverScene(boolean playerWon) {
         StackPane gameOverRoot = new StackPane();
-        gameOverRoot.setStyle("-fx-background-color: rgba(0, 0, 40, 1.0);");
+        gameOverRoot.setStyle("-fx-background-color: rgb(10,18,41);");
 
         Rectangle panel = new Rectangle(500, 400);
         panel.setFill(Color.rgb(20, 20, 60, 0.8));
@@ -354,17 +354,22 @@ public class HelloApplication extends Application {
     public void initGame() {
         gameOver = false;
 
+        double screenWidth = primaryStage.getWidth();
+        double screenHeight = primaryStage.getHeight();
+
         canvas = new Canvas();
+        canvas.setWidth(screenWidth);
+        canvas.setHeight(screenHeight);
         gc = canvas.getGraphicsContext2D();
+
+        gc.setFill(Color.BLACK);
+        gc.fillRect(0, 0, screenWidth, screenHeight);
 
         map = new Map();
         map.loadMap();
 
         allPlayers.clear();
         aiEnemies.clear();
-
-        double screenWidth = primaryStage.getWidth();
-        double screenHeight = primaryStage.getHeight();
 
         double playerStartX = 500;
         double playerStartY = 0;
@@ -388,8 +393,8 @@ public class HelloApplication extends Application {
         root.getChildren().add(canvas);
         gameScene = new Scene(root);
 
-        canvas.widthProperty().bind(gameScene.widthProperty());
-        canvas.heightProperty().bind(gameScene.heightProperty());
+        canvas.widthProperty().bind(primaryStage.widthProperty());
+        canvas.heightProperty().bind(primaryStage.heightProperty());
 
         gameScene.setOnKeyPressed(event -> {
             pressedKeys.add(event.getCode());
