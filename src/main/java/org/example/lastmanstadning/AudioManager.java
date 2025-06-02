@@ -22,7 +22,7 @@ public class AudioManager {
     private AudioManager() {
         try {
             URL menuMusicUrl = getClass().getResource("/menu_music.mp3.mp3");
-            URL gameMusicUrl = getClass().getResource("/game_music.mp3");
+            URL gameMusicUrl = getClass().getResource("/game_music2.mp3");
 
             if (menuMusicUrl != null) {
                 Media menuMusic = new Media(menuMusicUrl.toString());

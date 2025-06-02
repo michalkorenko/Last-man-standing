@@ -13,7 +13,7 @@ public class Map {
 
     public Map() {
         this.platforms = new ArrayList<>();
-        this.backgroundImage = new Image(getClass().getResourceAsStream("/vectory-bg-test-2.jpg"));
+        this.backgroundImage = new Image(getClass().getResourceAsStream("/bg7.png"));
     }
 
     // Nacitanie platform do mapy

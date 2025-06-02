@@ -1,4 +1,5 @@
 package org.example.lastmanstadning;
+
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 
@@ -52,8 +53,6 @@ public class Player {
         this.isAI = isAI;
     }
 
-
-
     public void draw(GraphicsContext gc) {
 
         if (spriteSheet != null) {
@@ -65,7 +64,7 @@ public class Player {
                 gc.drawImage(spriteSheet, -x - width, y, width, height);
                 gc.restore();
             }
-        } else {
+        } else { //Pre pripad NENACITANIA obrazkov
             gc.setFill(isAI ? Color.RED : Color.BLUE);
             gc.fillRect(x, y, width, height);
         }
@@ -139,7 +138,7 @@ public class Player {
         while (it.hasNext()) {
             Projectile p = it.next();
             for (Player otherPlayer : players) {
-                if (otherPlayer == this){
+                if (otherPlayer == this){ //Osetrenie zasiahnutia sameho seba
                     continue;
                 }
                 //Knockback a odstranovanie projektilov, ktore zasiahli protihraca
